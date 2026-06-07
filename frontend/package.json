@@ -1,0 +1,25 @@
+{
+  "name": "caretrack-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test --config=e2e/playwright.config.js",
+    "audit:accessibility": "node e2e/accessibility/axe-audit.js"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "axios": "^1.4.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.17.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.36.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "playwright": "^1.36.0",
+    "vite": "^5.0.0"
+  }
+}

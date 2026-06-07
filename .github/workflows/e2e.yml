@@ -1,0 +1,52 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Start backend
+        run: |
+          cd caretrack-fullstack/backend
+          npm ci
+          npm start &
+      - name: Setup frontend
+        run: |
+          cd caretrack-fullstack/frontend
+          npm ci
+          npx playwright install --with-deps
+          # Start Vite dev server in background and wait for it
+          npm run dev -- --port 5176 &
+          npx wait-on http://localhost:5176
+        env:
+          CI: true
+
+      - name: Accessibility audit (axe)
+        run: |
+          cd caretrack-fullstack/frontend
+          npm run audit:accessibility || true
+        env:
+          CI: true
+
+      - name: Upload axe report
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-report
+          path: caretrack-fullstack/frontend/e2e/accessibility/axe-report.json
+
+      - name: Run Playwright E2E
+        run: |
+          cd caretrack-fullstack/frontend
+          npm run test:e2e
+        env:
+          CI: true

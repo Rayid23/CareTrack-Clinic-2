@@ -1,0 +1,118 @@
+{
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Ahmed Hassan",
+      "specialty": "Cardiology"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Sarah Chen",
+      "specialty": "Dermatology"
+    },
+    {
+      "id": 3,
+      "name": "Dr. James Okonkwo",
+      "specialty": "General Practice"
+    },
+    {
+      "id": 4,
+      "name": "Muham",
+      "specialty": "Analytic"
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "name": "Jane Doe",
+      "age": 34,
+      "gender": "Female",
+      "phone": "+1 555-0101",
+      "email": "jane.doe@email.com",
+      "status": "active",
+      "doctorId": 1
+    },
+    {
+      "id": 2,
+      "name": "John Smith",
+      "age": 45,
+      "gender": "Male",
+      "phone": "+1 555-0102",
+      "email": "john.smith@email.com",
+      "status": "active",
+      "doctorId": 3
+    },
+    {
+      "id": 3,
+      "name": "Maria Garcia",
+      "age": 28,
+      "gender": "Female",
+      "phone": "+1 555-0103",
+      "email": "maria.garcia@email.com",
+      "status": "active",
+      "doctorId": 2
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": 1,
+      "patientId": 1,
+      "doctorId": 1,
+      "icd10Code": "I10",
+      "icd10Description": "Essential (primary) hypertension",
+      "date": "2025-03-14",
+      "notes": "Blood pressure elevated on two separate visits. Lifestyle modifications recommended."
+    },
+    {
+      "id": 2,
+      "patientId": 1,
+      "doctorId": 1,
+      "icd10Code": "E11",
+      "icd10Description": "Type 2 diabetes mellitus",
+      "date": "2025-01-20",
+      "notes": "HbA1c 7.2%. Metformin initiated."
+    },
+    {
+      "id": 3,
+      "patientId": 2,
+      "doctorId": 3,
+      "icd10Code": "J06.9",
+      "icd10Description": "Acute upper respiratory infection, unspecified",
+      "date": "2025-05-28",
+      "notes": "Symptomatic treatment. Follow up if symptoms persist beyond 7 days."
+    },
+    {
+      "id": 4,
+      "patientId": 1,
+      "doctorId": 2,
+      "icd10Code": "M54.5",
+      "icd10Description": "Low back pain",
+      "date": "2026-06-06",
+      "notes": "ajskdjaksdjasd"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "adminpass",
+      "role": "Admin",
+      "name": "System Administrator"
+    },
+    {
+      "id": 2,
+      "username": "dr_sarah",
+      "password": "doctorpass",
+      "role": "Doctor",
+      "name": "Dr. Sarah Chen",
+      "doctorId": 2
+    },
+    {
+      "id": 3,
+      "username": "reception1",
+      "password": "receppass",
+      "role": "Receptionist",
+      "name": "Front Desk"
+    }
+  ]
+}
